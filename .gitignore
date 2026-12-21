@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Langfuse checkout + its generated secrets live here, never in git
+infra/langfuse/langfuse/
+# Vector store files (phase 2)
+data/vectorstore/
