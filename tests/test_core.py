@@ -48,6 +48,26 @@ def test_no_callbacks_when_tracing_disabled(monkeypatch):
     assert tracing.get_callbacks() == []
 
 
+def test_dummy_model_returned_when_flag_set(monkeypatch):
+    monkeypatch.setenv("USE_DUMMY_MODEL", "true")
+    model = llm.get_chat_model(llm.ModelRole.MAIN)
+    assert isinstance(model, llm.DummyChatModel)
+    assert model.role == "main"
+
+
+def test_dummy_model_produces_response(monkeypatch):
+    monkeypatch.setenv("USE_DUMMY_MODEL", "true")
+    from langchain_core.messages import HumanMessage
+    model = llm.get_chat_model(llm.ModelRole.LOCAL)
+    result = model.invoke([HumanMessage("hello")])
+    assert "[dummy:local]" in result.content
+    assert "qwen3:4b" in result.content
+
+
+def test_dummy_flag_defaults_to_false():
+    assert config.get_settings().use_dummy_model is False
+
+
 def test_env_example_parses(monkeypatch):
     """.env.example must load cleanly (inline comments, booleans)."""
     monkeypatch.setitem(config.Settings.model_config, "env_file", config.REPO_ROOT / ".env.example")

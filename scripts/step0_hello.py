@@ -37,8 +37,14 @@ def run(role: ModelRole) -> None:
 
 if __name__ == "__main__":
     roles = [ModelRole(sys.argv[1])] if len(sys.argv) > 1 else [ModelRole.MAIN, ModelRole.LOCAL]
+    failed = []
     try:
         for r in roles:
-            run(r)
+            try:
+                run(r)
+            except Exception as exc:  # one role failing (quota, model missing) shouldn't hide the others
+                print(f"!!! {r} failed: {type(exc).__name__}: {exc}")
+                failed.append(r)
     finally:
         flush()  # short scripts exit before the background exporter sends traces
+    sys.exit(1 if failed else 0)

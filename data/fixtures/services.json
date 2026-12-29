@@ -1,0 +1,37 @@
+{
+  "payments-api": {
+    "status": "degraded",
+    "error_rate": "15.2%",
+    "latency_p99_ms": 2800,
+    "healthy_pods": 2,
+    "total_pods": 5,
+    "recent_deploys": [
+      {"version": "v2.14.1", "deployed_at": "2024-01-15T10:02:00Z", "deployed_by": "ci-bot", "status": "active"},
+      {"version": "v2.14.0", "deployed_at": "2024-01-14T16:30:00Z", "deployed_by": "alice", "status": "superseded"}
+    ],
+    "on_call": {"name": "Bob Chen", "slack": "@bob.chen", "escalation": "#payments-team"}
+  },
+  "checkout-service": {
+    "status": "degraded",
+    "error_rate": "8.7%",
+    "latency_p99_ms": 4200,
+    "healthy_pods": 3,
+    "total_pods": 4,
+    "recent_deploys": [
+      {"version": "v1.9.3", "deployed_at": "2024-01-15T09:45:00Z", "deployed_by": "ci-bot", "status": "active"},
+      {"version": "v1.9.2", "deployed_at": "2024-01-13T14:00:00Z", "deployed_by": "carol", "status": "superseded"}
+    ],
+    "on_call": {"name": "Dana Reeves", "slack": "@dana.reeves", "escalation": "#checkout-team"}
+  },
+  "user-auth": {
+    "status": "healthy",
+    "error_rate": "0.02%",
+    "latency_p99_ms": 120,
+    "healthy_pods": 4,
+    "total_pods": 4,
+    "recent_deploys": [
+      {"version": "v5.1.0", "deployed_at": "2024-01-10T11:00:00Z", "deployed_by": "eve", "status": "active"}
+    ],
+    "on_call": {"name": "Frank Liu", "slack": "@frank.liu", "escalation": "#platform-team"}
+  }
+}

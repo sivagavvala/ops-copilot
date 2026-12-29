@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     model_embed: str = "mxbai-embed-large"
     local_reasoning: bool | None = False
 
+    # Dummy mode (skip Ollama entirely; returns canned responses)
+    use_dummy_model: bool = False
+
     # Langfuse
     langfuse_base_url: str = "http://localhost:3000"
     langfuse_public_key: str = ""

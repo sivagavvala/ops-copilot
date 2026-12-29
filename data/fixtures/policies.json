@@ -1,0 +1,18 @@
+{
+  "prod-orders": {
+    "read": {"auto_approve": false, "requires": ["manager_approval"], "max_duration_hours": 48},
+    "write": {"auto_approve": false, "requires": ["manager_approval", "dba_approval"], "max_duration_hours": 4}
+  },
+  "prod-users": {
+    "read": {"auto_approve": false, "requires": ["manager_approval", "security_review"], "max_duration_hours": 24},
+    "write": {"auto_approve": false, "requires": ["manager_approval", "dba_approval", "security_review"], "max_duration_hours": 2}
+  },
+  "prod-metrics": {
+    "read": {"auto_approve": true, "requires": [], "max_duration_hours": 48},
+    "write": {"auto_approve": false, "requires": ["manager_approval", "dba_approval"], "max_duration_hours": 4}
+  },
+  "staging-payments": {
+    "read": {"auto_approve": true, "requires": [], "max_duration_hours": 48},
+    "write": {"auto_approve": true, "requires": [], "max_duration_hours": 24}
+  }
+}
